@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Lector Códigos - Smartphone</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@zxing/library@0.20.0/umd/index.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- HEADER -->
+        <header class="header">
+            <h1><i class="fas fa-barcode"></i> Lector</h1>
+            <button class="btn-sync" id="syncBtn" title="Sincronizar">
+                <i class="fas fa-sync"></i>
+            </button>
+        </header>
+
+        <!-- SCANNER SECTION -->
+        <section id="scannerSection" class="scanner-section">
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+                <div class="scanner-overlay">
+                    <div class="scan-line"></div>
+                    <p>📷 Apunta el código de barras</p>
+                </div>
+            </div>
+            
+            <div class="manual-input">
+                <input 
+                    type="text" 
+                    id="manualInput" 
+                    placeholder="O ingresa código manualmente"
+                    class="input-text"
+                    autocomplete="off"
+                >
+            </div>
+        </section>
+
+        <!-- PRODUCT SECTION - MINIMALISTA SMARTPHONE -->
+        <section id="productSection" class="product-section hidden">
+            <div class="product-card">
+                <!-- Botón Atrás -->
+                <button class="btn-back" id="backBtn">
+                    <i class="fas fa-arrow-left"></i> Atrás
+                </button>
+
+                <!-- Información del Producto -->
+                <div class="product-display">
+                    <h2 id="productName" class="product-name"></h2>
+                    
+                    <div class="product-price">
+                        <span id="productPrice" class="price-value"></span>
+                    </div>
+
+                    <div class="product-stock">
+                        📦 Stock: <span id="productStock" class="stock-value"></span>
+                    </div>
+
+                    <div class="product-code">
+                        📝 Código: <span id="productCode"></span>
+                    </div>
+                </div>
+
+                <!-- Botón Vender -->
+                <div class="quick-actions">
+                    <button class="btn-vender" id="sellBtn">
+                        <i class="fas fa-cart-plus"></i> VENDER
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/camera.js"></script>
+</body>
+</html>
+                    <div class="section-header">
+                        <h2><i class="fas fa-scan"></i> Escanear Código de Barras</h2>
+                    </div>
+
+                    <div class="scanner-container">
+                        <!-- Entrada de Escaneo -->
+                        <div class="scanner-input-wrapper">
+                            <div class="input-group">
+                                <input 
+                                    type="text" 
+                                    id="barcodeInput" 
+                                    class="barcode-input" 
+                                    placeholder="Escanea un código de barras o ingresa manualmente..."
+                                    autofocus
+                                >
+                                <button class="btn btn-primary" id="searchBtn">
+                                    <i class="fas fa-search"></i> Buscar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Resultado del Escaneo -->
+                        <div id="scanResult" class="scan-result hidden">
+                            <div class="product-card">
+                                <div class="product-header">
+                                    <h3 id="productName"></h3>
+                                    <button class="btn-close" onclick="closeScanResult()"><i class="fas fa-times"></i></button>
+                                </div>
+                                <div class="product-body">
+                                    <div class="product-row">
+                                        <strong>Código:</strong>
+                                        <span id="productCode"></span>
+                                    </div>
+                                    <div class="product-row">
+                                        <strong>SKU:</strong>
+                                        <span id="productSKU"></span>
+                                    </div>
+                                    <div class="product-row">
+                                        <strong>Categoría:</strong>
+                                        <span id="productCategory"></span>
+                                    </div>
+                                    <div class="product-row">
+                                        <strong>Precio:</strong>
+                                        <span id="productPrice" class="text-primary"></span>
+                                    </div>
+                                    <div class="product-row">
+                                        <strong>Stock:</strong>
+                                        <span id="productStock" class="stock-badge"></span>
+                                    </div>
+                                    <div class="product-row">
+                                        <strong>Descripción:</strong>
+                                        <span id="productDesc"></span>
+                                    </div>
+                                </div>
+                                <div class="product-footer">
+                                    <div class="quantity-selector">
+                                        <button class="qty-btn" onclick="decreaseQty()">−</button>
+                                        <input type="number" id="quantityInput" class="qty-input" value="1" min="1">
+                                        <button class="qty-btn" onclick="increaseQty()">+</button>
+                                    </div>
+                                    <button class="btn btn-success btn-large" id="addToCartBtn">
+                                        <i class="fas fa-plus"></i> Agregar al Carrito
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- INVENTORY SECTION -->
+                <section id="inventory-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-boxes"></i> Gestión de Inventario</h2>
+                        <div class="header-actions">
+                            <input type="text" id="inventorySearch" placeholder="Buscar producto...">
+                            <select id="categoryFilter">
+                                <option value="">Todas las categorías</option>
+                                <option value="Electrónica">Electrónica</option>
+                                <option value="Ropa">Ropa</option>
+                                <option value="Alimentos">Alimentos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="inventory-stats">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalProducts">0</div>
+                            <div class="stat-label">Productos Totales</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="lowStockCount">0</div>
+                            <div class="stat-label">Bajo Stock</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalValue">$0.00</div>
+                            <div class="stat-label">Valor Total</div>
+                        </div>
+                    </div>
+
+                    <div class="inventory-table-wrapper">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Valor</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTbody">
+                                <tr><td colspan="7" class="text-center">Cargando inventario...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SALES SECTION -->
+                <section id="sales-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-shopping-cart"></i> Registro de Ventas</h2>
+                    </div>
+
+                    <div class="sales-filters">
+                        <input type="date" id="salesDate">
+                        <select id="salesStatus">
+                            <option value="">Todas las ventas</option>
+                            <option value="completed">Completadas</option>
+                            <option value="pending">Pendientes</option>
+                            <option value="cancelled">Canceladas</option>
+                        </select>
+                    </div>
+
+                    <div class="sales-table-wrapper">
+                        <table class="sales-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Venta</th>
+                                    <th>Fecha</th>
+                                    <th>Productos</th>
+                                    <th>Vendedor</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTbody">
+                                <tr><td colspan="7" class="text-center">Cargando ventas...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- REPORTS SECTION -->
+                <section id="reports-section" class="content-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-bar"></i> Reportes y Análisis</h2>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>Ventas del Día</h3>
+                            <div class="report-value" id="todaySales">$0.00</div>
+                            <div class="report-meta">Transacciones: <span id="todayTransactions">0</span></div>
+                        </div>
+
+                        <div class="report-card">
+                            <h3>Mejor Vendedor</h3>
+                            <div class="report-value" id="topSeller">-</div>
+                            <div class="report-meta">Ventas: <span id="topSellerAmount">$0.00</span></div>
+                        </div>
+
+                        <div class="report-card">
+                            <h3>Producto Top</h3>
+                            <div class="report-value" id="topProduct">-</div>
+                            <div class="report-meta">Unidades: <span id="topProductQty">0</span></div>
+                        </div>
+
+                        <div class="report-card">
+                            <h3>Promedio por Venta</h3>
+                            <div class="report-value" id="avgSale">$0.00</div>
+                            <div class="report-meta">Total ventas: <span id="totalSalesAmount">$0.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="export-section">
+                        <h3>Exportar Reportes</h3>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" id="exportCSV">
+                                <i class="fas fa-download"></i> Descargar CSV
+                            </button>
+                            <button class="btn btn-primary" id="exportJSON">
+                                <i class="fas fa-download"></i> Descargar JSON
+                            </button>
+                            <button class="btn btn-primary" id="printReport">
+                                <i class="fas fa-print"></i> Imprimir
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Confirmar</h2>
+                <button class="btn-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                ¿Estás seguro?
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-primary" id="confirmBtn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/scanner.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/sales.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

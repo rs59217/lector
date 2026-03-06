@@ -1,0 +1,16 @@
+{
+  "name": "barcode-reader",
+  "version": "1.0.0",
+  "description": "Sistema simple de lectura de códigos de barras con sincronización a HOLA",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "barcode",
+    "scanner",
+    "pos"
+  ],
+  "author": "Tu Empresa",
+  "license": "MIT"
+}
